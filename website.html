@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Galeri Website | Ismi Nuraini </title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4fa;
+      padding: 2rem;
+      transition: background 0.3s, color 0.2s;
+    }
+
+    /* Dark Mode */
+    body.dark {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    body.dark .container {
+      background: #1e293b;
+    }
+    body.dark .card {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    body.dark .card h3, body.dark .card p {
+      color: #e2e8f0;
+    }
+    body.dark .tag {
+      background: #1e293b;
+      color: #94a3b8;
+    }
+    body.dark .preview-btn {
+      background: #3b82f6;
+    }
+    body.dark .modal-content {
+      background: #1e293b;
+    }
+    body.dark .close-modal, body.dark .carousel-prev, body.dark .carousel-next {
+      color: #f1f5f9;
+    }
+    body.dark .thumbnail-active {
+      border-color: #3b82f6;
+    }
+    body.dark .carousel-control {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      transition: background 0.3s;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #eef2f8;
+    }
+    h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #0a2b44, #1e4a76);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .dark h1 {
+      background: linear-gradient(135deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .dark-toggle {
+      background: #eef4fa;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .dark .dark-toggle {
+      background: #334155;
+      color: white;
+    }
+    .search-box {
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #dce5ef;
+      background: white;
+      width: 220px;
+      font-family: 'Inter';
+    }
+    .dark .search-box {
+      background: #0f172a;
+      border-color: #475569;
+      color: white;
+    }
+
+    /* Grid Galeri */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid #eef2f8;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      animation: fadeUp 0.4s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Preview mini gallery di dalam card */
+    .mini-gallery {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 1rem 0.5rem 1rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .mini-thumb {
+      width: 70px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid transparent;
+    }
+    .mini-thumb:hover {
+      transform: scale(1.05);
+      border-color: #0a2b44;
+    }
+    .card-info {
+      padding: 0 1rem 1rem 1rem;
+    }
+    .card-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      color: #0a2b44;
+    }
+    .card-info p {
+      color: #5f7d9a;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.6rem 0;
+    }
+    .tag {
+      background: #eef4fa;
+      padding: 0.2rem 0.7rem;
+      border-radius: 2rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #1e4a76;
+    }
+    .view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0a2b44;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.5rem;
+    }
+    .view-all-btn:hover {
+      background: #1e4a76;
+    }
+
+    /* Modal Carousel */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      position: relative;
+      cursor: default;
+      animation: zoomIn 0.2s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .carousel-container {
+      position: relative;
+    }
+    .carousel-main {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .carousel-prev { left: 10px; }
+    .carousel-next { right: 10px; }
+    .carousel-control:hover {
+      background: rgba(0,0,0,0.8);
+    }
+    .carousel-thumbnails {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      justify-content: center;
+      background: rgba(0,0,0,0.05);
+    }
+    .carousel-thumb {
+      width: 60px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: 0.2s;
+    }
+    .carousel-thumb.active-thumb {
+      opacity: 1;
+      border: 2px solid #0a2b44;
+    }
+    .modal-info {
+      padding: 0.8rem;
+      text-align: center;
+      background: white;
+    }
+    .dark .modal-info {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: white;
+      text-shadow: 0 0 5px black;
+      z-index: 10;
+      background: transparent;
+      border: none;
+    }
+    .no-result {
+      text-align: center;
+      padding: 3rem;
+      font-size: 1.2rem;
+      color: #5f7d9a;
+      grid-column: 1 / -1;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eef2f8;
+      font-size: 0.75rem;
+      color: #7c8ea0;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .container { padding: 1rem; }
+      .gallery-grid { gap: 1rem; }
+      .mini-thumb { width: 55px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-images"></i> Galeri Website | BY Ismi Nuraini</h1>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Cari website...">
+      <button id="darkModeBtn" class="dark-toggle"><i class="fas fa-moon"></i> Dark Mode</button>
+    </div>
+  </div>
+
+  <div id="galleryGrid" class="gallery-grid"></div>
+  <footer>
+    <i class="fas fa-camera-retro"></i> 2026 | By Ismi Nuraini | <a href="home.html" style="color: inherit; text-decoration: underline;">Kembali ke Home</a>
+  </footer>
+</div>
+
+<!-- Modal Carousel -->
+<div id="carouselModal" class="modal">
+  <div class="modal-content">
+    <button class="close-modal">&times;</button>
+    <div class="carousel-container">
+      <img id="carouselMainImg" class="carousel-main" src="" alt="Preview">
+      <button class="carousel-control carousel-prev"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-control carousel-next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div id="carouselThumbnails" class="carousel-thumbnails"></div>
+    <div id="carouselInfo" class="modal-info"></div>
+  </div>
+</div>
+
+<script>
+  // DATA WEBSITE DENGAN 4-5 FOTO PER PROYEK
+  const websites = [
+    {
+      title: "Portofolio Website Tutu Reels",
+      desc: "Platfoam untuk menampilkan novel,komik,dan drama",
+      tags: ["Portofolio", "Animasi", "Responsive"],
+      images: [
+        "Pictures/cover-tutu.jpeg",
+        "Pictures/tutu 2.jpeg",
+        "Pictures/tutu 3.jpeg",
+        "Pictures/tutu 4.jpeg",  
+        "Pictures/tutu 5.jpeg",
+      ]
+    },
+    {
+      title: "Website perpusatakaan digital",
+      desc: "Platfoam untuk menampilkan perpusatakaan digital, koleksi buku, dan lainnya",
+      tags: ["Perpustakaan", "php", "Tailwind"],
+      images: [
+        "Pictures/login-pp.jpeg",
+        "Pictures/siswa-tutu.jpeg",
+        "Pictures/perpus.jpeg",
+      ]
+    },
+  ];
+
+  const galleryGrid = document.getElementById('galleryGrid');
+  const searchInput = document.getElementById('searchInput');
+  const darkModeBtn = document.getElementById('darkModeBtn');
+  const modal = document.getElementById('carouselModal');
+  const closeModalBtn = document.querySelector('.close-modal');
+  const carouselMainImg = document.getElementById('carouselMainImg');
+  const carouselPrev = document.querySelector('.carousel-prev');
+  const carouselNext = document.querySelector('.carousel-next');
+  const carouselThumbnails = document.getElementById('carouselThumbnails');
+  const carouselInfo = document.getElementById('carouselInfo');
+
+  let currentProjectImages = [];
+  let currentIndex = 0;
+  let currentProjectTitle = "";
+
+  // Render galeri
+  function renderWebsites(filterText = '') {
+    galleryGrid.innerHTML = '';
+    const filtered = websites.filter(item =>
+      item.title.toLowerCase().includes(filterText.toLowerCase()) ||
+      item.desc.toLowerCase().includes(filterText.toLowerCase()) ||
+      item.tags.some(tag => tag.toLowerCase().includes(filterText.toLowerCase()))
+    );
+    if (filtered.length === 0) {
+      galleryGrid.innerHTML = '<div class="no-result"><i class="fas fa-search"></i> Tidak ada website yang cocok</div>';
+      return;
+    }
+    filtered.forEach((site, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.animationDelay = `${idx * 0.05}s`;
+      
+      // Buat mini galeri (max 5 thumb)
+      const miniThumbs = site.images.slice(0, 5).map(img => 
+        `<img class="mini-thumb" src="${img}" alt="thumb" data-img="${img}" data-title="${site.title}" data-desc="${site.desc}" data-all='${JSON.stringify(site.images)}'>`
+      ).join('');
+      
+      card.innerHTML = `
+        <div class="mini-gallery">
+          ${miniThumbs}
+        </div>
+        <div class="card-info">
+          <h3>${site.title}</h3>
+          <p>${site.desc}</p>
+          <div class="tags">
+            ${site.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+          <button class="view-all-btn" data-title="${site.title}" data-desc="${site.desc}" data-images='${JSON.stringify(site.images)}'>
+            <i class="fas fa-images"></i> Lihat Semua (${site.images.length} foto)
+          </button>
+        </div>
+      `;
+      galleryGrid.appendChild(card);
+    });
+    
+    // Event listener untuk mini thumbnail
+    document.querySelectorAll('.mini-thumb').forEach(thumb => {
+      thumb.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const imgUrl = thumb.getAttribute('data-img');
+        const title = thumb.getAttribute('data-title');
+        const desc = thumb.getAttribute('data-desc');
+        const allImages = JSON.parse(thumb.getAttribute('data-all'));
+        openCarousel(allImages, allImages.indexOf(imgUrl), title, desc);
+      });
+    });
+    
+    // Event listener untuk tombol "Lihat Semua"
+    document.querySelectorAll('.view-all-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const title = btn.getAttribute('data-title');
+        const desc = btn.getAttribute('data-desc');
+        const images = JSON.parse(btn.getAttribute('data-images'));
+        openCarousel(images, 0, title, desc);
+      });
+    });
+  }
+  
+  // Buka modal carousel
+  function openCarousel(images, startIndex, title, desc) {
+    currentProjectImages = images;
+    currentIndex = startIndex;
+    currentProjectTitle = title;
+    updateCarousel();
+    carouselInfo.innerHTML = `<strong>${title}</strong><br>${desc}`;
+    modal.classList.add('active');
+  }
+  
+  function updateCarousel() {
+    if (currentProjectImages.length > 0) {
+      carouselMainImg.src = currentProjectImages[currentIndex];
+      // Generate thumbnails
+      carouselThumbnails.innerHTML = '';
+      currentProjectImages.forEach((img, idx) => {
+        const thumb = document.createElement('img');
+        thumb.src = img;
+        thumb.className = 'carousel-thumb';
+        if (idx === currentIndex) thumb.classList.add('active-thumb');
+        thumb.addEventListener('click', () => {
+          currentIndex = idx;
+          updateCarousel();
+        });
+        carouselThumbnails.appendChild(thumb);
+      });
+    }
+  }
+  
+  function nextImage() {
+    if (currentProjectImages.length > 0) {
+      currentIndex = (currentIndex + 1) % currentProjectImages.length;
+      updateCarousel();
+    }
+  }
+  
+  function prevImage() {
+    if (currentProjectImages.length > 0) {
+      currentIndex = (currentIndex - 1 + currentProjectImages.length) % currentProjectImages.length;
+      updateCarousel();
+    }
+  }
+  
+  // Event navigasi carousel
+  carouselNext.addEventListener('click', nextImage);
+  carouselPrev.addEventListener('click', prevImage);
+  
+  // Tutup modal
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  
+  // Dark Mode
+  function initDarkMode() {
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark');
+      darkModeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+    } else {
+      document.body.classList.remove('dark');
+      darkModeBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+    }
+  }
+  darkModeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    localStorage.setItem('darkMode', isDark);
+    darkModeBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i> Light Mode' : '<i class="fas fa-moon"></i> Dark Mode';
+  });
+  initDarkMode();
+  
+  // Search
+  searchInput.addEventListener('input', (e) => {
+    renderWebsites(e.target.value);
+  });
+  
+  // Render awal
+  renderWebsites();
+</script>
+</body>
+</html>

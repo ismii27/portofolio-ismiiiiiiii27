@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Portofolio Ismi Nuraini | Web Developer</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- jsPDF untuk generate PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <style>
+    /* (Semua style tetap sama seperti kode sebelumnya, tidak berubah) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s, border-color 0.2s;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4fa;
+      padding: 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* DARK MODE SEMPURNA - TEKS JELAS */
+    body.dark-mode {
+      background: #0a0f1c;
+    }
+    body.dark-mode .portfolio {
+      background: #111827;
+      border-color: #1f2937;
+    }
+    body.dark-mode .header,
+    body.dark-mode .card,
+    body.dark-mode .pages-container,
+    body.dark-mode .bottom-nav,
+    body.dark-mode footer {
+      background: #111827;
+      color: #f3f4f6;
+    }
+    body.dark-mode .card {
+      background: #1f2937;
+      border-color: #374151;
+    }
+    body.dark-mode .nav-btn {
+      color: #d1d5db;
+    }
+    body.dark-mode .nav-btn.active {
+      background: #3b82f6;
+      color: white;
+    }
+    body.dark-mode .nav-btn:hover:not(.active) {
+      background: #374151;
+    }
+    body.dark-mode .upload-area,
+    body.dark-mode .greeting,
+    body.dark-mode .random-btn,
+    body.dark-mode .nav-control,
+    body.dark-mode .visitor-counter,
+    body.dark-mode .clock,
+    body.dark-mode .skill-bar-bg,
+    body.dark-mode .quote-box {
+      background: #1f2937;
+      border-color: #374151;
+      color: #e5e7eb;
+    }
+    body.dark-mode .project-card,
+    body.dark-mode .cert-card {
+      background: #1f2937;
+      border-color: #374151;
+    }
+    body.dark-mode .project-info h3,
+    body.dark-mode .cert-info h3,
+    body.dark-mode .section-title,
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4,
+    body.dark-mode p, body.dark-mode .text-muted {
+      color: #f3f4f6;
+    }
+    body.dark-mode .text-muted {
+      color: #9ca3af;
+    }
+    body.dark-mode .btn-link {
+      border-color: #3b82f6;
+      color: #60a5fa;
+    }
+    body.dark-mode .btn-link:hover {
+      background: #3b82f6;
+      color: white;
+    }
+    body.dark-mode input, body.dark-mode textarea {
+      background: #111827;
+      border-color: #4b5563;
+      color: #f9fafb;
+    }
+    body.dark-mode .progress-bar-fill {
+      background: #3b82f6;
+    }
+    body.dark-mode .social-links a {
+      color: #9ca3af;
+    }
+    body.dark-mode .download-cv, body.dark-mode button.submit, body.dark-mode .upload-label {
+      background: #3b82f6;
+      color: white;
+    }
+    body.dark-mode .trail {
+      background: radial-gradient(circle, #60a5fa, #3b82f6);
+    }
+
+    /* LIGHT MODE */
+    .portfolio {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 20, 50, 0.12);
+      overflow: hidden;
+    }
+    .header {
+      padding: 1.5rem 2rem 0.5rem 2rem;
+      border-bottom: 2px solid #e9eff5;
+      background: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0a2b44;
+    }
+    .logo i { animation: gentleBounce 1.8s infinite ease; }
+    .right-header { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+    .greeting, .dark-toggle, .accent-toggle {
+      background: #eef4fa;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      width: 100%;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn.active { background: #0a2b44; color: white; }
+    .nav-btn:hover:not(.active) { background: #e3edf7; transform: translateY(-2px); }
+    .pages-container { padding: 2rem; min-height: 550px; background: white; }
+    .page { display: none; animation: fadeSlide 0.3s ease; }
+    .page.active-page { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      border: 1px solid #eef3fc;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a2b44;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid #0a2b44;
+      padding-left: 1rem;
+    }
+    .profile-row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+    .avatar {
+      width: 130px; height: 130px;
+      background: linear-gradient(135deg, #d4e3fd, #b0caf5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: floatAvatar 2.5s infinite ease;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin: 1.5rem 0; }
+    .project-card, .cert-card {
+      background: #fbfdff;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid #eef2f8;
+      transition: 0.3s;
+      padding: 1.2rem;
+    }
+    .project-card:hover, .cert-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1); }
+    .project-img, .cert-img { width: 100%; height: 170px; object-fit: cover; border-radius: 1rem; }
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 1px solid #0a2b44; padding: 6px 16px;
+      border-radius: 2rem; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; transition: 0.2s;
+    }
+    .upload-area {
+      background: #f8fafd; border-radius: 2rem; padding: 0.8rem 1.2rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      margin: 1rem 0; border: 1px solid #e2edf7;
+    }
+    .upload-label { background: #0a2b44; padding: 8px 22px; border-radius: 2rem; color: white; cursor: pointer; }
+    .contact-flex { display: flex; flex-wrap: wrap; gap: 2rem; }
+    .contact-info, .contact-form { flex: 1; }
+    .form-group { margin-bottom: 1.2rem; }
+    input, textarea { width: 100%; padding: 12px 16px; border: 1px solid #dce5ef; background: white; border-radius: 1.2rem; }
+    button.submit { background: #0a2b44; border: none; padding: 12px 28px; border-radius: 2rem; font-weight: 600; color: white; cursor: pointer; }
+    .social-links { display: flex; gap: 1.2rem; margin-top: 1.2rem; }
+    .social-links a { color: #0a2b44; font-size: 1.4rem; transition: 0.2s; }
+    .bottom-nav { display: flex; justify-content: space-between; padding: 0 2rem 2rem 2rem; gap: 1rem; background: white; }
+    .nav-control { background: #f2f6fb; border: 1px solid #dce6f0; padding: 10px 24px; border-radius: 2rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    footer { text-align: center; padding: 1.2rem; font-size: 0.75rem; background: #ffffff; border-top: 1px solid #eef2f8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .clock, .visitor-counter { background: #eef4fa; padding: 4px 12px; border-radius: 2rem; font-weight: 600; font-size: 0.8rem; }
+    .random-btn { background: #eef4fa; border: none; padding: 6px 18px; border-radius: 2rem; cursor: pointer; margin-top: 10px; }
+    .download-cv { background: #0a2b44; color: white; border: none; padding: 8px 18px; border-radius: 2rem; cursor: pointer; margin-top: 10px; }
+    .skill-item { margin-bottom: 1.2rem; }
+    .skill-name { font-weight: 600; margin-bottom: 5px; }
+    .skill-bar-bg { background: #e2e8f0; border-radius: 1rem; height: 10px; overflow: hidden; }
+    .progress-bar-fill { background: #0a2b44; width: 0%; height: 100%; border-radius: 1rem; transition: width 1s ease; }
+    .quote-box { background: #eef4fa; border-radius: 1.5rem; padding: 1rem; margin: 1rem 0; font-style: italic; }
+    .trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #ff8a5c, #ff3d6c);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.7;
+      animation: fadeTrail 0.5s forwards;
+    }
+    @keyframes fadeTrail { to { opacity: 0; transform: scale(0.5); } }
+    @keyframes gentleBounce { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-4px); } }
+    @keyframes floatAvatar { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-6px); } }
+    hr { margin: 1.2rem 0; border: 0; border-top: 1px solid #eef2f8; }
+    .text-muted { color: #5f7d9a; }
+    @media (max-width: 700px) { .pages-container { padding: 1.2rem; } .card { padding: 1.2rem; } .contact-flex { flex-direction: column; } .right-header { width: 100%; justify-content: space-between; margin-top: 10px; } .header { flex-direction: column; align-items: start; } }
+  </style>
+</head>
+<body>
+
+<div class="portfolio">
+  <div class="header">
+    <div class="logo"><i class="fas fa-bolt"></i> <span>porto<span style="color:#1e4a76;">folio</span>✨</span></div>
+    <div class="right-header">
+      <div class="greeting" id="greetingMsg"><i class="fas fa-sun"></i> <span id="greetingText">Memuat...</span></div>
+      <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i> Dark</button>
+      <button id="accentToggle" class="accent-toggle"><i class="fas fa-palette"></i> Aksen</button>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" data-page="home"><i class="fas fa-home"></i> Beranda</button>
+      <button class="nav-btn" data-page="about"><i class="fas fa-user"></i> Tentang</button>
+      <button class="nav-btn" data-page="projects"><i class="fas fa-code-branch"></i> Proyek</button>
+      <button class="nav-btn" data-page="certificates"><i class="fas fa-certificate"></i> Sertifikat</button>
+      <button class="nav-btn" data-page="contact"><i class="fas fa-envelope"></i> Kontak</button>
+    </div>
+  </div>
+
+  <div class="pages-container">
+    <!-- BERANDA -->
+    <div id="home" class="page active-page">
+      <div class="card">
+        <div class="profile-row">
+          <div class="avatar"><img src="Pictures/foto merah.jpg" alt="Foto Profile"></div>
+          <div><h1 style="font-size: 2rem;">Ismi Nuraini</h1><p style="font-size: 1.1rem;">Web Developer & Junior Backend</p>
+          <div class="social-links"><a href="https://github.com/ismiiiiiiii27"><i class="fab fa-github"></i></a><a href="https://www.instagram.com/ismiiiiiiii27"><i class="fab fa-instagram"></i></a><a href="https://wa.me/6285695313720"><i class="fab fa-whatsapp"></i></a></div>
+          <button id="downloadCVBtn" class="download-cv"><i class="fas fa-download"></i> Download CV (PDF)</button>
+          </div>
+        </div>
+        <hr>
+        <p>Selamat datang di portofolio saya, Perkenalkan saya Ismi Nuraini siswa SMKN 6 Kota Tangerang Selatan, Jurusan Rekayasa Perangkat Lunak</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
+          <div class="visitor-counter"><i class="fas fa-eye"></i> <span id="visitorCount">0</span> Pengunjung</div>
+          <button id="soundBtn" class="random-btn"><i class="fas fa-volume-up"></i> Klik Berbunyi</button>
+        </div>
+        <div class="quote-box" id="randomQuote">"Percaya pada dirimu dan proses, kamu pasti akan mampu mencapai apa yang kamu inginkan."</div>
+      </div>
+    </div>
+
+    <!-- TENTANG + SKILL -->
+    <div id="about" class="page">
+      <div class="card">
+        <div class="section-title"><i class="fas fa-user-astronaut"></i> Tentang Saya</div>
+        <div class="profile-row"><div class="avatar"><img src="Pictures/foto bebas latar merah.jpg"></div>
+        <div><h3>Ismi Nuraini</h3><p class="text-muted"><i class="fas fa-map-marker-alt"></i> Tangerang Selatan, Indonesia</p><p>Perkenalkan, Saya Ismi Nuraini, siswa SMKN 6 Kota Tangerang Selatan jurusan Rekayasa Perangkat Lunak. Saya memiliki kemampuan dalam pengembangan website menggunakan HTML, React.js, Node.js, dan PHP, serta berfokus sebagai junior backend developer. Saya juga memiliki pengetahuan di bidang IoT, khususnya dalam pembuatan sistem absensi otomatis berbasis Arduino. Selain itu, saya mampu membuat desain kreatif menggunakan Canva dan CapCut. Saya merupakan pribadi yang disiplin, termotivasi untuk terus berkembang, dan mampu bekerja sama dalam tim.</p></div></div>
+        <hr>
+        <h4><i class="fas fa-chart-line"></i> Pendidikan</h4>
+        <div class="skill-item"><div class="skill-name">SMKN 6 KOTA TANGERANG SELATAN</div><p>Software Engineering | Jul 2023 - Jul 2026</p></div>
+      </div>
+    </div>
+
+    <!-- PROYEK -->
+    <div id="projects" class="page">
+      <div class="card"><div class="section-title"><i class="fas fa-code-branch"></i> Proyek Saya</div>
+      <div class="grid-3">
+        <div class="project-card"><img class="project-img" src="Pictures/cover-tutu.jpeg"><div class="project-info"><h3>Website Saya</h3><p>Platfoam Baca, Koleksi buku, dan lainnya</p><a href="website.html" class="btn-link">Link <i class="fas fa-arrow-right"></i></a></div></div>
+      </div></div>
+    </div>
+
+    <!-- SERTIFIKAT + UPLOAD -->
+    <div id="certificates" class="page">
+      <div class="card"><div class="section-title"><i class="fas fa-certificate"></i> Sertifikat & Penghargaan</div>
+      <div class="upload-area"><span><i class="fas fa-upload"></i> Tambah Sertifikat (foto)</span><input type="file" id="uploadCertInput" accept="image/*" style="display:none;"><label for="uploadCertInput" class="upload-label"><i class="fas fa-plus-circle"></i> Pilih Foto</label></div>
+      <button id="randomAnimBtn" class="random-btn"><i class="fas fa-random"></i> Acak Animasi Sertifikat</button>
+      <div id="certGrid" class="grid-3">
+        <div class="cert-card"><img class="cert-img" src="Pictures/ukbi.jpg"><div class="cert-info"><h3>Uji Kemahiran Bahasa Indonesia</h3><p>Badan Pengembangan Dan Pembinaan Bahasa Kementerian Pendidikan Dasar Dan Menengah Republik Indonesia | Feb 2025 - Feb 2027</p></div></div>
+        <div class="cert-card"><img class="cert-img" src="Pictures/skill pasport.jpg"><div class="cert-info"><h3>SKILL PASSPORT</h3><p>Junior Backend | Feb 2025</p></div></div>
+        <div class="cert-card"><img class="cert-img" src="Pictures/webinar.jpg"><div class="cert-info"><h3>Webinar "Membuat Aplikasi Kasir Sederhana dengan PHP"</h3><p>Institut Teknologi Tangerang Selatan | Jan 2026</p></div></div>
+        <div class="cert-card"><img class="cert-img" src="Pictures/pkl.jpg"><div class="cert-info"><h3>Sertifikat Praktik Kerja Lapangan</h3><p>PT REDISION TEKNOLOGI INDONESIA | Agust 2025 - Nov 2025</p></div></div>
+      </div></div>
+    </div>
+
+    <!-- KONTAK -->
+    <div id="contact" class="page">
+      <div class="card"><div class="section-title"><i class="fas fa-envelope"></i> Hubungi Saya</div>
+      <div class="contact-flex"><div class="contact-info"><div class="avatar" style="width:100px;height:100px;"><img src="Pictures/mii (1).jpg"></div><h3>Ismi Nuraini</h3><p><i class="fas fa-envelope"></i> isminur2712@gmail.com</p><div class="social-links"><a href="https://www.instagram.com/ismiiiiiiii27/" target="_blank"><i class="fab fa-instagram"></i></a></div><p><i class="fas fa-globe"></i> <strong>Portofolio:</strong> <a href="https://ismii27.github.io/mimiigithub.io/" target="_blank">www.ismii27.github.io</a></p><p><i class="fas fa-phone"></i> +62 856-9531-3720</p></div>
+      <div class="contact-form"><div class="form-group"><label>Nama</label><input type="text" id="contactName" placeholder="Nama Anda"></div><div class="form-group"><label>Email</label><input type="email" id="contactEmail" placeholder="email@contoh.com"></div><div class="form-group"><label>Pesan</label><textarea id="contactMsg" rows="3" placeholder="Tulis pesan atau pertanyaan..."></textarea></div><button id="sendContactBtn" class="submit">Kirim Pesan</button><div id="contactFeedback" style="margin-top:1rem; display:none; padding:10px; border-radius:1rem;"></div></div></div></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button id="prevBtn" class="nav-control"><i class="fas fa-arrow-left"></i> Sebelumnya</button>
+    <button id="nextBtn" class="nav-control">Selanjutnya <i class="fas fa-arrow-right"></i></button>
+  </div>
+  <footer>
+    <span><i class="fas fa-heart"></i> Portofolio Ismi Nuraini | 2026</span>
+    <div class="clock" id="liveClock">--:--:--</div>
+  </footer>
+</div>
+
+<script>
+  // MULTIPAGE (5 halaman)
+  const pages = ['home', 'about', 'projects', 'certificates', 'contact'];
+  let currentIdx = 0;
+  const pageEls = {
+    home: document.getElementById('home'),
+    about: document.getElementById('about'),
+    projects: document.getElementById('projects'),
+    certificates: document.getElementById('certificates'),
+    contact: document.getElementById('contact')
+  };
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  function showPage(pageId) {
+    Object.keys(pageEls).forEach(id => pageEls[id].classList.remove('active-page'));
+    pageEls[pageId].classList.add('active-page');
+    currentIdx = pages.indexOf(pageId);
+    navBtns.forEach(btn => { if(btn.getAttribute('data-page')===pageId) btn.classList.add('active'); else btn.classList.remove('active'); });
+    if(pageId === 'about') animateSkills();
+  }
+  navBtns.forEach(btn => btn.addEventListener('click',()=>showPage(btn.getAttribute('data-page'))));
+  prevBtn.addEventListener('click',()=>{ let newIdx=(currentIdx-1+pages.length)%pages.length; showPage(pages[newIdx]); });
+  nextBtn.addEventListener('click',()=>{ let newIdx=(currentIdx+1)%pages.length; showPage(pages[newIdx]); });
+
+  // Sapaan & Jam
+  function updateGreeting() { let h=new Date().getHours(); let g=h<12?'Pagi':h<18?'Siang':'Malam'; document.getElementById('greetingText').innerHTML=`🌤️ Selamat ${g}, Ismi Nuraini`; }
+  updateGreeting();
+  function updateClock() { document.getElementById('liveClock').innerText=new Date().toLocaleTimeString('id-ID'); }
+  setInterval(updateClock,1000); updateClock();
+
+  // Dark Mode
+  const darkToggle=document.getElementById('darkModeToggle');
+  darkToggle.addEventListener('click',()=>{
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode',document.body.classList.contains('dark-mode'));
+    darkToggle.innerHTML=document.body.classList.contains('dark-mode')?'<i class="fas fa-sun"></i> Light':'<i class="fas fa-moon"></i> Dark';
+  });
+  if(localStorage.getItem('darkMode')==='true'){ document.body.classList.add('dark-mode'); darkToggle.innerHTML='<i class="fas fa-sun"></i> Light'; }
+
+  // Ubah warna aksen
+  let accentIndex=0;
+  const accents=['#0a2b44','#8b5cf6','#10b981','#f59e0b','#ec4899'];
+  document.getElementById('accentToggle').addEventListener('click',()=>{
+    accentIndex=(accentIndex+1)%accents.length;
+    const newColor=accents[accentIndex];
+    document.querySelectorAll('.nav-btn.active, .upload-label, .download-cv, button.submit, .progress-bar-fill').forEach(el=>{ if(el.style) el.style.backgroundColor=newColor; });
+    document.querySelectorAll('.btn-link').forEach(el=>el.style.borderColor=newColor);
+  });
+
+  // Visitor Counter
+  let vc=localStorage.getItem('visitorCount')?parseInt(localStorage.getItem('visitorCount'))+1:1;
+  localStorage.setItem('visitorCount',vc);
+  document.getElementById('visitorCount').innerText=vc;
+
+  // ========== DOWNLOAD CV PDF (menggunakan jsPDF) ==========
+  document.getElementById('downloadCVBtn').addEventListener('click', () => {
+    // Gunakan jsPDF untuk membuat file PDF profesional
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    // Tambahkan konten CV
+    doc.setFontSize(22);
+    doc.setTextColor(40, 55, 71);
+    doc.text("CURRICULUM VITAE", 105, 20, { align: "center" });
+    
+    doc.setFontSize(16);
+    doc.setTextColor(0, 0, 0);
+    doc.text("Ismi Nuraini", 20, 40);
+    
+    doc.setFontSize(11);
+    doc.setTextColor(80, 80, 80);
+    doc.text("Web Developer & Junior Backend", 20, 48);
+    
+    doc.setFontSize(10);
+    doc.setTextColor(0, 0, 0);
+    doc.text("Kontak:", 20, 65);
+    doc.text("• Email: isminur2712@gmail.com", 25, 73);
+    doc.text("• Telepon: +62 856-9531-3720", 25, 80);
+    doc.text("• Portofolio: www.ismii27.github.io", 25, 87);
+    
+    doc.text("Pendidikan:", 20, 102);
+    doc.text("SMKN 6 KOTA TANGERANG SELATAN", 25, 110);
+    doc.text("Jurusan Rekayasa Perangkat Lunak | 2023 - 2026", 25, 117);
+    
+    doc.text("Keahlian Teknis:", 20, 134);
+    doc.text("• HTML, CSS, JavaScript, React.js", 25, 142);
+    doc.text("• Node.js, PHP, MySQL", 25, 149);
+    doc.text("• IoT (Arduino), Canva, CapCut", 25, 156);
+    
+    doc.text("Pengalaman:", 20, 172);
+    doc.text("Praktik Kerja Lapangan (PKL)", 25, 180);
+    doc.text("PT REDISION TEKNOLOGI INDONESIA | Agustus - November 2025", 25, 187);
+    
+    doc.text("Sertifikasi:", 20, 203);
+    doc.text("• Uji Kemahiran Bahasa Indonesia (2025)", 25, 211);
+    doc.text("• Skill Passport - Junior Backend (2025)", 25, 218);
+    doc.text("• Webinar PHP - IT Tangerang Selatan (2026)", 25, 225);
+    
+    doc.setFontSize(9);
+    doc.setTextColor(120, 120, 120);
+    doc.text("Dibuat dengan jsPDF - Portofolio Ismi Nuraini", 105, 280, { align: "center" });
+    
+    // Simpan file PDF
+    doc.save("CV_Ismi_Nuraini.pdf");
+    
+    // Efek confetti kecil sebagai feedback
+    canvasConfetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+  });
+
+  // Random Quote (tambahan)
+  const quotes=["Percaya pada dirimu dan proses, kamu pasti akan mampu mencapai apa yang kamu inginkan.","Jangan takut gagal, takutlah untuk tidak mencoba.","Terus belajar, terus berkembang.","Kolaborasi membawa hasil terbaik.","Kepuasan klien adalah prioritas utama."];
+  function randomQuote(){ return quotes[Math.floor(Math.random()*quotes.length)]; }
+  document.getElementById('randomQuote').innerHTML=`"${randomQuote()}"`;
+
+  // Skill bars (tidak ada data skill, biarkan saja)
+  function animateSkills(){
+    document.querySelectorAll('.progress-bar-fill').forEach(bar=>{ let val=bar.getAttribute('data-skill'); if(val) bar.style.width=val+'%'; });
+  }
+
+  // Upload Sertifikat
+  const uploadCert=document.getElementById('uploadCertInput');
+  const certContainer=document.getElementById('certGrid');
+  function tambahSertifikat(url,judul,desk){
+    let div=document.createElement('div'); div.className='cert-card';
+    div.innerHTML=`<img class="cert-img" src="${url}"><div class="cert-info"><h3>${judul}</h3><p>${desk}</p></div>`;
+    certContainer.appendChild(div);
+  }
+  uploadCert.addEventListener('change',e=>{
+    let file=e.target.files[0];
+    if(file && file.type.startsWith('image/')){
+      let reader=new FileReader();
+      reader.onload=ev=>{ let t=prompt('Judul sertifikat:','Sertifikat Baru'); let d=prompt('Deskripsi:','Upload sendiri'); tambahSertifikat(ev.target.result,t||'Sertifikat',d||'Foto'); };
+      reader.readAsDataURL(file);
+    }else alert('Pilih file gambar!');
+    uploadCert.value='';
+  });
+  document.getElementById('randomAnimBtn').addEventListener('click',()=>{
+    document.querySelectorAll('#certGrid .cert-card').forEach(c=>{ let d=(Math.random()*2+0.8).toFixed(1)+'s'; c.style.animation=`none`; setTimeout(()=>{ c.style.animation=`gentleFloat ${d} infinite ease-in-out`; },10); });
+  });
+
+  // Kontak
+  document.getElementById('sendContactBtn').addEventListener('click',()=>{
+    let name=document.getElementById('contactName').value.trim()||'Pengunjung';
+    let email=document.getElementById('contactEmail').value.trim()||'anonim';
+    let msg=document.getElementById('contactMsg').value.trim()||'Halo!';
+    let fb=document.getElementById('contactFeedback');
+    fb.style.display='block'; fb.innerHTML=`✅ Terima kasih ${name}! Pesan Anda telah terkirim. Kami akan membalas ke ${email}.`;
+    setTimeout(()=>{ fb.style.display='none'; },3000);
+    document.getElementById('contactName').value=''; document.getElementById('contactEmail').value=''; document.getElementById('contactMsg').value='';
+  });
+
+  // Mouse Trail
+  document.addEventListener('mousemove',(e)=>{
+    let trail=document.createElement('div'); trail.className='trail';
+    trail.style.left=e.clientX-4+'px'; trail.style.top=e.clientY-4+'px';
+    document.body.appendChild(trail);
+    setTimeout(()=>trail.remove(),500);
+  });
+
+  // Efek suara klik
+  const soundBtn=document.getElementById('soundBtn');
+  soundBtn.addEventListener('click',()=>{
+    let audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    let oscillator=audioCtx.createOscillator();
+    let gain=audioCtx.createGain();
+    oscillator.connect(gain); gain.connect(audioCtx.destination);
+    oscillator.frequency.value=800; gain.gain.value=0.2;
+    oscillator.start(); gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime+0.3);
+    oscillator.stop(audioCtx.currentTime+0.3);
+  });
+
+  if(document.getElementById('about').classList.contains('active-page')) animateSkills();
+</script>
+</body>
+</html>
